@@ -1,0 +1,116 @@
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no" />
+<meta name="theme-color" content="#0b3d2e" />
+<title>Omi — Card Game</title>
+<link rel="stylesheet" href="css/styles.css" />
+
+<div id="app">
+  <!-- ==================== MAIN MENU ==================== -->
+  <section id="screen-menu" class="screen active">
+    <div class="menu-card">
+      <h1 class="logo">Omi</h1>
+      <p class="tagline" data-str="tagline"></p>
+
+      <button id="btn-continue" class="btn btn-primary hidden" data-str="continueMatch"></button>
+
+      <div class="menu-block">
+        <div class="field-label" data-str="tokenTarget"></div>
+        <div class="seg" id="target-seg">
+          <button class="seg-btn active" data-target="5" data-str="tokens5"></button>
+          <button class="seg-btn" data-target="10" data-str="tokens10"></button>
+        </div>
+      </div>
+
+      <button id="btn-newgame" class="btn btn-primary" data-str="startMatch"></button>
+      <button id="btn-howto" class="btn btn-ghost" data-str="howToPlay"></button>
+      <button id="btn-cosmetics" class="btn btn-ghost" data-str="cosmetics"></button>
+    </div>
+    <div class="menu-foot">Phase 1 · single-player vs 3 bots · no server</div>
+  </section>
+
+  <!-- ==================== GAME ==================== -->
+  <section id="screen-game" class="screen">
+    <header id="topbar">
+      <div class="tb-item" id="tb-trump"><span class="tb-key" data-str="trumpLabel"></span><span class="tb-val" id="trump-val">—</span></div>
+      <div class="tb-item" id="tb-trick"><span class="tb-key" data-str="trickLabel"></span><span class="tb-val" id="trick-val">1/8</span></div>
+      <div class="tb-item score" id="tb-scoreA"><span class="tb-key" data-str="teamAName"></span><span class="tb-val" id="scoreA">0</span></div>
+      <div class="tb-item score" id="tb-scoreB"><span class="tb-key" data-str="teamBName"></span><span class="tb-val" id="scoreB">0</span></div>
+      <button id="btn-menu" class="tb-menu" title="Menu">☰</button>
+    </header>
+
+    <div id="table">
+      <!-- opponents -->
+      <div class="seat seat-top" id="seat-2"><div class="seat-name"></div><div class="seat-hand mini"></div><div class="turn-dot"></div></div>
+      <div class="seat seat-left" id="seat-1"><div class="seat-name"></div><div class="seat-hand mini vert"></div><div class="turn-dot"></div></div>
+      <div class="seat seat-right" id="seat-3"><div class="seat-name"></div><div class="seat-hand mini vert"></div><div class="turn-dot"></div></div>
+
+      <!-- center trick -->
+      <div id="trick-area">
+        <div class="trick-slot" data-seat="2"></div>
+        <div class="trick-slot" data-seat="1"></div>
+        <div class="trick-slot" data-seat="3"></div>
+        <div class="trick-slot" data-seat="0"></div>
+      </div>
+
+      <div id="turn-banner"></div>
+    </div>
+
+    <!-- human -->
+    <div class="seat seat-bottom" id="seat-0">
+      <div id="human-actions">
+        <button id="btn-hint" class="act-btn" title="Hint">💡 <span data-str="hintButton"></span></button>
+        <button id="btn-undo" class="act-btn" title="Undo">↩ <span data-str="undoButton"></span></button>
+        <button id="btn-kapothi" class="act-btn kapothi hidden" data-str="callKapothi"></button>
+      </div>
+      <div class="seat-name" id="human-name"></div>
+      <div id="human-hand" class="hand"></div>
+    </div>
+  </section>
+
+  <!-- ==================== HOW TO PLAY ==================== -->
+  <section id="screen-howto" class="screen">
+    <div class="howto-wrap" id="howto-body"></div>
+    <button id="btn-howto-back" class="btn btn-primary" data-str="back"></button>
+  </section>
+
+  <!-- ==================== OVERLAYS ==================== -->
+  <div id="overlay" class="overlay hidden">
+    <div class="overlay-card" id="overlay-card"></div>
+  </div>
+
+  <!-- trump chooser -->
+  <div id="trump-modal" class="overlay hidden">
+    <div class="overlay-card">
+      <h2 data-str="chooseTrumpTitle"></h2>
+      <p class="muted" data-str="chooseTrumpHint"></p>
+      <div id="trump-preview" class="hand center"></div>
+      <div id="trump-buttons" class="suit-grid"></div>
+    </div>
+  </div>
+
+  <!-- cosmetics -->
+  <div id="cosmetics-modal" class="overlay hidden">
+    <div class="overlay-card">
+      <h2 data-str="cosmetics"></h2>
+      <div id="cosmetics-grid" class="cos-grid"></div>
+      <button class="btn btn-ghost" id="btn-cos-close" data-str="close"></button>
+    </div>
+  </div>
+
+  <!-- ad stub -->
+  <div id="ad-modal" class="overlay hidden">
+    <div class="overlay-card ad-card">
+      <div class="ad-badge">AD</div>
+      <h2 data-str="adTitle"></h2>
+      <div id="ad-countdown" class="ad-count">3s</div>
+      <div class="ad-bar"><div id="ad-bar-fill"></div></div>
+      <button id="btn-ad-close" class="btn btn-ghost" data-str="adClose"></button>
+    </div>
+  </div>
+
+  <div id="toast" class="toast hidden"></div>
+</div>
+
+<script src="js/engine.js"></script>
+<script src="js/strings.js"></script>
+<script src="js/ui.js"></script>
